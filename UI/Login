@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloomora – Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#FCE8EC; --rose:#CC5B7A; --rose-dark:#B04766; --burgundy:#421A25; --cream:#FFF8F3; --muted:#7A5560; --line:#EBC9D2;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --hero-image:none; /* set from CONFIG.heroImage */
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:var(--sans);color:var(--burgundy);background:var(--blush);-webkit-font-smoothing:antialiased}
+svg{display:block}
+.page{display:grid;grid-template-columns:55fr 45fr;min-height:100vh}
+
+/* ---------- Left: hero ---------- */
+.hero{position:relative;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:40px 56px;overflow:hidden;min-height:560px;isolation:isolate}
+.hero-art,.hero-photo{position:absolute;inset:0;z-index:-2}
+.hero-art{width:100%;height:100%}
+.hero-photo{background:var(--hero-image) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(66,26,37,.55) 0%,rgba(66,26,37,.15) 38%,rgba(66,26,37,.35) 62%,rgba(66,26,37,.82) 100%)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.brand-mark svg{width:26px;height:26px}
+.brand-name{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1}
+.brand-tag{font-size:13px;opacity:.9;margin-top:4px;letter-spacing:.04em}
+.hero-copy{max-width:520px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5vw,72px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
+.hero p{font-size:18px;line-height:1.55;margin:0;max-width:420px;opacity:.95}
+.services{list-style:none;margin:0;padding:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(255,255,255,.35)}
+.service{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;line-height:1.25}
+.service .ico{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.service svg{width:22px;height:22px}
+
+/* ---------- Right: form ---------- */
+.panel{position:relative;display:grid;place-items:center;padding:48px 40px;background:var(--blush);overflow:hidden}
+.sprig{position:absolute;width:220px;color:var(--rose);opacity:.55;pointer-events:none}
+.sprig.tl{top:-10px;left:-14px}
+.sprig.br{bottom:-10px;right:-14px;transform:rotate(180deg)}
+.card{position:relative;width:100%;max-width:460px;background:#fff;border-radius:28px;padding:44px 44px 36px;box-shadow:0 24px 60px -20px rgba(66,26,37,.28),0 2px 8px rgba(66,26,37,.06)}
+.card-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--blush);display:grid;place-items:center;color:var(--rose)}
+.card-icon svg{width:30px;height:30px}
+.card h2{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.1;text-align:center;margin:0 0 8px}
+.sub{text-align:center;color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 28px}
+.field{margin-bottom:16px}
+label.lbl{display:block;font-size:14px;font-weight:500;margin-bottom:7px}
+.input{position:relative;display:flex;align-items:center}
+.input>svg.lead{position:absolute;left:16px;width:20px;height:20px;color:var(--rose);pointer-events:none}
+.input input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 48px 0 46px;font:inherit;font-size:16px;color:var(--burgundy);background:var(--cream);transition:border-color .15s,box-shadow .15s}
+.input input::placeholder{color:#A98791}
+.input input:hover{border-color:#DFA8B6}
+.input input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(204,91,122,.18);background:#fff}
+.toggle{position:absolute;right:6px;width:40px;height:40px;border:0;background:none;border-radius:10px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.toggle:hover{color:var(--burgundy)}
+.toggle svg{width:20px;height:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 22px;font-size:14px}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.check input{appearance:none;width:20px;height:20px;border:1.5px solid var(--line);border-radius:6px;background:var(--cream);display:grid;place-items:center;margin:0;cursor:pointer}
+.check input:checked{background:var(--rose);border-color:var(--rose)}
+.check input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+a{color:var(--rose-dark);font-weight:500;text-decoration:none}
+a:hover{text-decoration:underline}
+.btn{width:100%;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.btn svg{width:20px;height:20px}
+.btn-primary{border:0;background:var(--rose);color:#fff;box-shadow:0 10px 22px -10px rgba(204,91,122,.8)}
+.btn-primary:hover{background:var(--rose-dark)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-ghost{background:#fff;color:var(--burgundy);border:1.5px solid var(--line);text-decoration:none;font-weight:500}
+.btn-ghost:hover{background:var(--cream);text-decoration:none;border-color:#DFA8B6}
+.divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--muted);font-size:14px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.foot{text-align:center;font-size:15px;color:var(--muted);margin:24px 0 0}
+.status{min-height:0;font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.hero a:focus-visible{outline-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Tablet ---------- */
+@media (max-width:1024px){
+  .page{grid-template-columns:1fr;min-height:0}
+  .hero{min-height:440px;padding:32px 48px}
+  .panel{padding:40px 32px 56px}
+  .card{max-width:520px}
+}
+/* ---------- Mobile ---------- */
+@media (max-width:600px){
+  .hero{min-height:300px;padding:24px 22px;gap:18px}
+  .brand-name{font-size:26px}
+  .hero h1{font-size:36px;margin-bottom:10px}
+  .hero p{font-size:15px}
+  .services{grid-template-columns:1fr;gap:10px;padding-top:0;border:0}
+  .services{display:none}
+  .panel{padding:0 16px 32px;margin-top:-28px}
+  .card{padding:32px 22px 28px;border-radius:24px}
+  .card h2{font-size:32px}
+  .sprig{width:150px}
+  .row{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ======================= CONFIG: edit everything here ======================= -->
+<script>
+const CONFIG = {
+  brand:      "Bloomora",
+  tagline:    "Flowers • Events • More",
+  heading:    "Let Flowers Speak Your Heart",
+  description:"Beautiful bouquets & elegant event decorations for your special moments.",
+  // Replace with your bouquet photo URL or a relative path (e.g. "images/bouquet.jpg").
+  // Leave empty to show the built-in illustrated placeholder.
+  heroImage:  "",
+  heroImageAlt: "Bouquet of pink and white roses",
+  services: [
+    { label: "Custom Bouquets",   icon: "bouquet" },
+    { label: "Event Decorations", icon: "event" },
+    { label: "On-Time Delivery",  icon: "delivery" }
+  ],
+  card: {
+    title: "Welcome Back!",
+    subtitle: "Sign in to explore beautiful flower arrangements.",
+    emailLabel: "Email Address", emailPlaceholder: "you@example.com",
+    passwordLabel: "Password",   passwordPlaceholder: "Enter your password",
+    remember: "Remember Me", forgot: "Forgot Password?",
+    login: "Login", or: "or", google: "Continue with Google",
+    noAccount: "Don’t have an account?", signUp: "Sign Up"
+  },
+  // Placeholder destinations: swap in your real routes / handlers.
+  links: {
+    loginAction:   "#login",     // form submit target (handled by onLogin below)
+    forgotPassword:"#forgot-password",
+    signUp:        "#sign-up",
+    googleAuth:    "#google-auth"
+  }
+};
+// Hook for your own authentication. Called with { email, password, remember }.
+function onLogin(data){ document.getElementById("status").textContent = "Login handler not connected yet."; }
+</script>
+
+<!-- ======================= Icon sprite (replace any <symbol>) ======================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-rose" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c-4 0-7 3-7 6.5 0 2 1 3.600 2.500 4.500M16 4c4 0 7 3 7 6.500S20 17 16 17s-7-3-7-6.500"/><path d="M16 8c-2 0-3.500 1.500-3.500 3.200 0 1.300 1.600 2.300 3.500 2.300s3.500-1.100 3.500-2.500C19.500 9 18 8 16 8z"/><path d="M16 17v11M16 23c-3 0-5-1.500-6-4 3 0 5 1 6 4zM16 25c3 0 5-1.500 6-4-3 0-5 1-6 4z"/></symbol>
+  </defs>
+</svg>
+
+<main class="page">
+  <!-- LEFT -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-art" id="hero-art" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#E8879F"/><stop offset=".55" stop-color="#B8476A"/><stop offset="1" stop-color="#5A2233"/></radialGradient>
+        <radialGradient id="rp" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#F7B7C6"/><stop offset="1" stop-color="#D4627F"/></radialGradient>
+        <radialGradient id="rw" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3D9DF"/></radialGradient>
+        <g id="rose"><circle r="62" fill="currentColor" opacity=".95"/><circle r="48" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M-34 4c0-22 18-36 36-32 20 4 30 24 22 42-8 18-34 22-48 8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.500"/><path d="M-18 6c0-12 10-20 20-16 12 4 14 18 6 26-8 8-24 4-26-10z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.500"/><circle r="8" fill="#fff" fill-opacity=".35"/></g>
+      </defs>
+      <rect width="800" height="900" fill="url(#bg)"/>
+      <g fill="#7C3550" opacity=".55"><ellipse cx="170" cy="330" rx="70" ry="26" transform="rotate(-35 170 330)"/><ellipse cx="640" cy="300" rx="76" ry="26" transform="rotate(30 640 300)"/><ellipse cx="120" cy="520" rx="70" ry="24" transform="rotate(-10 120 520)"/><ellipse cx="690" cy="500" rx="70" ry="24" transform="rotate(12 690 500)"/></g>
+      <use href="#rose" x="260" y="330" color="#D4627F" transform="translate(260 330) scale(1.300) translate(-260 -330)"/>
+      <use href="#rose" x="520" y="300" color="#F3D9DF" transform="translate(520 300) scale(1.200) translate(-520 -300)"/>
+      <use href="#rose" x="400" y="440" color="#E58BA2" transform="translate(400 440) scale(1.500) translate(-400 -440)"/>
+      <use href="#rose" x="190" y="520" color="#F6E7EA" transform="translate(190 520) scale(1) translate(-190 -520)"/>
+      <use href="#rose" x="620" y="490" color="#D4627F" transform="translate(620 490) scale(1.100) translate(-620 -490)"/>
+      <use href="#rose" x="330" y="600" color="#F6E7EA" transform="translate(330 600) scale(1) translate(-330 -600)"/>
+      <use href="#rose" x="500" y="600" color="#E58BA2" transform="translate(500 600) scale(.95) translate(-500 -600)"/>
+    </svg>
+    <div class="hero-photo" id="hero-photo" role="img" aria-label=""></div>
+
+    <header class="brand">
+      <div class="brand-mark"><svg><use href="#i-rose" style="color:#fff"/></svg></div>
+      <div>
+        <div class="brand-name" data-text="brand"></div>
+        <div class="brand-tag" data-text="tagline"></div>
+      </div>
+    </header>
+
+    <div class="hero-copy">
+      <h1 id="hero-title" data-text="heading"></h1>
+      <p data-text="description"></p>
+    </div>
+
+    <ul class="services" id="services"></ul>
+  </section>
+
+  <!-- RIGHT -->
+  <section class="panel" aria-labelledby="card-title">
+    <svg class="sprig tl" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" aria-hidden="true"><path d="M10 30C70 40 120 80 150 150"/><path d="M50 36c10-16 28-18 36-14-6 14-20 20-36 14zM84 56c14-12 30-10 36-4-8 12-22 16-36 4zM112 86c16-8 30-4 34 4-10 10-24 12-34-4zM132 118c16-4 28 2 30 10-12 8-24 6-30-10zM30 34c-4 16 4 28 14 30 4-14-2-26-14-30zM68 52c-2 16 6 26 16 26 2-14-4-24-16-26z"/><circle cx="168" cy="172" r="14"/><path d="M168 158c-8 4-10 14-2 20M160 170c6-6 14-4 18 2"/></svg>
+    <svg class="sprig br" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" aria-hidden="true"><path d="M10 30C70 40 120 80 150 150"/><path d="M50 36c10-16 28-18 36-14-6 14-20 20-36 14zM84 56c14-12 30-10 36-4-8 12-22 16-36 4zM112 86c16-8 30-4 34 4-10 10-24 12-34-4zM132 118c16-4 28 2 30 10-12 8-24 6-30-10zM30 34c-4 16 4 28 14 30 4-14-2-26-14-30zM68 52c-2 16 6 26 16 26 2-14-4-24-16-26z"/><circle cx="168" cy="172" r="14"/><path d="M168 158c-8 4-10 14-2 20M160 170c6-6 14-4 18 2"/></svg>
+
+    <div class="card">
+      <div class="card-icon"><svg><use href="#i-rose"/></svg></div>
+      <h2 id="card-title" data-card="title"></h2>
+      <p class="sub" data-card="subtitle"></p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="email" data-card="emailLabel"></label>
+          <div class="input">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="password" data-card="passwordLabel"></label>
+          <div class="input">
+            <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="toggle" type="button" id="toggle" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="check"><input type="checkbox" name="remember" id="remember"><span data-card="remember"></span></label>
+          <a id="forgot" href="#" data-card="forgot"></a>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+          <span data-card="login"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="divider" role="separator"><span data-card="or"></span></div>
+
+      <a class="btn btn-ghost" id="google" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.500 12.200c0-.8-.1-1.500-.2-2.200H12v4.200h5.900a5 5 0 0 1-2.200 3.300v2.700h3.500c2.100-1.900 3.300-4.700 3.300-8z"/><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.700l-3.500-2.700c-1 .7-2.200 1.100-3.800 1.100-2.900 0-5.400-2-6.300-4.600H2.100v2.800A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.700 14.100a6.600 6.600 0 0 1 0-4.200V7.100H2.100a11 11 0 0 0 0 9.800l3.600-2.800z"/><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.700l3.100-3.100A11 11 0 0 0 2.100 7.100l3.600 2.800C6.600 7.400 9.100 5.400 12 5.400z"/></svg>
+        <span data-card="google"></span>
+      </a>
+
+      <p class="foot"><span data-card="noAccount"></span> <a id="signup" href="#" data-card="signUp"></a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s), C = CONFIG;
+  document.querySelectorAll("[data-text]").forEach(el => el.textContent = C[el.dataset.text]);
+  document.querySelectorAll("[data-card]").forEach(el => el.textContent = C.card[el.dataset.card]);
+
+  // Hero image: replaceable without touching the layout
+  if (C.heroImage) {
+    document.documentElement.style.setProperty("--hero-image", "url('" + C.heroImage + "')");
+    $("#hero-art").style.display = "none";
+    $("#hero-photo").setAttribute("aria-label", C.heroImageAlt);
+  } else { $("#hero-photo").style.display = "none"; }
+
+  // Service icons (swap any path to change an icon)
+  const ICONS = {
+    bouquet:  '<path d="M12 3c-2 0-3.500 1.500-3.500 3.200C8.500 8 10 9 12 9s3.500-1 3.500-2.800C15.500 4.500 14 3 12 3zM6 9c-2 .5-3 2.500-2 4.500 1.200 1.500 3.500 1.500 5 0M18 9c2 .5 3 2.500 2 4.500-1.200 1.500-3.500 1.500-5 0M7 14l5 7 5-7"/>',
+    event:    '<path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6M2 20h20M12 4V2"/>',
+    delivery: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/>'
+  };
+  $("#services").innerHTML = C.services.map(s =>
+    '<li class="service"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (ICONS[s.icon] || ICONS.bouquet) + '</svg></span><span></span></li>').join("");
+  document.querySelectorAll("#services .service > span:last-child").forEach((el,i) => el.textContent = C.services[i].label);
+
+  // Links + placeholders
+  $("#forgot").href = C.links.forgotPassword;
+  $("#signup").href = C.links.signUp;
+  $("#google").href = C.links.googleAuth;
+  $("#email").placeholder = C.card.emailPlaceholder;
+  $("#password").placeholder = C.card.passwordPlaceholder;
+
+  // Password visibility
+  $("#toggle").addEventListener("click", function(){
+    const pw = $("#password"), show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    this.setAttribute("aria-pressed", String(show));
+    this.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    $("#slash").style.display = show ? "" : "none";
+  });
+
+  // Form: no real authentication; hands data to onLogin()
+  $("#login-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    const email = $("#email"), pw = $("#password");
+    if (!email.value || !email.checkValidity()) { $("#status").textContent = "Enter a valid email address."; email.focus(); return; }
+    if (!pw.value) { $("#status").textContent = "Enter your password."; pw.focus(); return; }
+    $("#status").textContent = "";
+    onLogin({ email: email.value, password: pw.value, remember: $("#remember").checked });
+  });
+})();
+</script>
+</body>
+</html>
